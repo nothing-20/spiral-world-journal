@@ -1,5 +1,6 @@
 import "server-only";
 
+import { createPrivateKey } from "node:crypto";
 import {
   cert,
   getApp,
@@ -35,13 +36,33 @@ export type FirebaseAdminStatus = {
   error?: string;
 };
 
+function normalizeEnvScalar(rawValue: string | undefined): string {
+  if (!rawValue) return "";
+  let cleaned = rawValue.trim();
+  cleaned = cleaned.replace(/,+$/, "").trim();
+  cleaned = cleaned.replace(/^["']+/, "").replace(/["']+$/, "").trim();
+  cleaned = cleaned.replace(/,+$/, "").trim();
+  return cleaned;
+}
+
+function normalizePrivateKey(rawValue: string | undefined): string {
+  const cleaned = normalizeEnvScalar(rawValue);
+  if (!cleaned) return "";
+  return cleaned
+    .replace(/\\r\\n/g, "\n")
+    .replace(/\\\\n/g, "\n")
+    .replace(/\\n/g, "\n")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
+}
+
 function readRawAdminEnv() {
-  const projectId = process.env.FIREBASE_ADMIN_PROJECT_ID?.trim() ?? "";
-  const clientEmail = process.env.FIREBASE_ADMIN_CLIENT_EMAIL?.trim() ?? "";
-  const rawPrivateKey = process.env.FIREBASE_ADMIN_PRIVATE_KEY?.trim() ?? "";
-  const privateKey = rawPrivateKey.replace(/\\n/g, "\n");
-  const storageBucket =
-    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET?.trim() ?? "";
+  const projectId = normalizeEnvScalar(process.env.FIREBASE_ADMIN_PROJECT_ID);
+  const clientEmail = normalizeEnvScalar(process.env.FIREBASE_ADMIN_CLIENT_EMAIL);
+  const privateKey = normalizePrivateKey(process.env.FIREBASE_ADMIN_PRIVATE_KEY);
+  const storageBucket = normalizeEnvScalar(
+    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+  );
 
   return {
     projectId,
@@ -67,7 +88,9 @@ export function getFirebaseAdminStatus(): FirebaseAdminStatus {
     };
   }
 
-  const publicProjectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim();
+  const publicProjectId = normalizeEnvScalar(
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
+  );
   if (publicProjectId && publicProjectId !== raw.projectId) {
     return {
       configured: false,
@@ -82,6 +105,25 @@ export function getFirebaseAdminStatus(): FirebaseAdminStatus {
       configured: false,
       missingKeys: [],
       error: parsed.error.issues.map((issue) => issue.message).join(" "),
+    };
+  }
+
+  try {
+    const keyObject = createPrivateKey({ key: raw.privateKey, format: "pem" });
+    if (keyObject.type !== "private" || keyObject.asymmetricKeyType !== "rsa") {
+      return {
+        configured: false,
+        missingKeys: [],
+        error:
+          "FIREBASE_ADMIN_PRIVATE_KEY must be a valid RSA private key in PEM format.",
+      };
+    }
+  } catch {
+    return {
+      configured: false,
+      missingKeys: [],
+      error:
+        "FIREBASE_ADMIN_PRIVATE_KEY could not be decoded as a valid PEM private key. Provide an unquoted PKCS#8 RSA PEM key with valid newline formatting.",
     };
   }
 
