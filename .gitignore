@@ -1,0 +1,29 @@
+# Dependencies
+node_modules
+
+# Next.js / Build outputs
+.next
+out
+build
+.vercel
+coverage
+*.tsbuildinfo
+
+# Environment variables & local secrets
+.env*
+!.env.example
+*firebase-adminsdk*.json
+*serviceAccount*.json
+*service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+.firebase/
+
+# Temporary files & logs
+.DS_Store
+*.log
+*.tmp
+tmp/
+temp/

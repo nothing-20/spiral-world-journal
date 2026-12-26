@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAuthorizedAdmin() {
+      return isSignedIn()
+        && firestore.exists(/databases/(default)/documents/adminUsers/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/adminUsers/$(request.auth.uid)).data.active == true
+        && firestore.get(/databases/(default)/documents/adminUsers/$(request.auth.uid)).data.role in ['editor', 'admin', 'super_admin'];
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|avif)');
+    }
+
+    // Article cover and body images
+    match /articles/covers/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthorizedAdmin() && isValidImageUpload();
+    }
+
+    match /articles/content/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthorizedAdmin() && isValidImageUpload();
+    }
+
+    // Author profile images
+    match /authors/profiles/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthorizedAdmin() && isValidImageUpload();
+    }
+
+    // Deny all other storage paths by default.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

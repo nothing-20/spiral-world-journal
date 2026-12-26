@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">How to Read a Scientific Research Paper — Spiral World Journal Cover Illustration</title>
+  <desc id="cover-desc">Editorial illustration on a deep navy background depicting a scientific manuscript organized into IMRAD sections, paired with a three-pass analytical reading guide, quantitative chart card, and connected citation nodes.</desc>
+
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1729" />
+      <stop offset="55%" stop-color="#101D32" />
+      <stop offset="100%" stop-color="#152540" />
+    </linearGradient>
+    <radialGradient id="doc-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3478C8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#101D32" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="subtle-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#233759" stroke-width="1" opacity="0.45" />
+    </pattern>
+  </defs>
+
+  <!-- Canvas and editorial grid -->
+  <rect width="1200" height="675" fill="url(#bg-grad)" />
+  <rect width="1200" height="675" fill="url(#subtle-grid)" />
+  <circle cx="510" cy="345" r="350" fill="url(#doc-glow)" />
+
+  <!-- Subtle editorial framing lines -->
+  <rect x="44" y="40" width="1112" height="595" rx="14" fill="none" stroke="#294066" stroke-width="1.2" opacity="0.8" />
+  <line x1="44" y1="96" x2="1156" y2="96" stroke="#294066" stroke-width="1" opacity="0.7" />
+
+  <!-- Masthead tag -->
+  <text x="80" y="74" font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#9AB8DF">SPIRAL WORLD JOURNAL  ·  EDUCATION &amp; KNOWLEDGE</text>
+  <circle cx="1114" cy="68" r="5" fill="#4E9B83" />
+  <circle cx="1092" cy="68" r="5" fill="#3478C8" />
+
+  <!-- Left: Three-Pass Reading Method Guide -->
+  <g id="three-pass-column">
+    <text x="90" y="150" font-family="DM Sans, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.8" fill="#89A4C7">THREE-PASS METHOD</text>
+
+    <!-- Vertical progression spine -->
+    <line x1="118" y1="205" x2="118" y2="495" stroke="#2D4A78" stroke-width="2" />
+
+    <!-- Pass 1 -->
+    <circle cx="118" cy="215" r="18" fill="#152238" stroke="#3478C8" stroke-width="2.5" />
+    <text x="118" y="220" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">01</text>
+    <rect x="150" y="185" width="175" height="62" rx="8" fill="#152238" stroke="#2D4A78" stroke-width="1.2" />
+    <text x="166" y="209" font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#F7F9FB">First Pass</text>
+    <text x="166" y="230" font-family="DM Sans, Arial, sans-serif" font-size="12" fill="#9AB8DF">Abstract, headings, figures</text>
+
+    <!-- Pass 2 -->
+    <circle cx="118" cy="345" r="18" fill="#3478C8" stroke="#FFFFFF" stroke-width="2.2" />
+    <text x="118" y="350" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">02</text>
+    <rect x="150" y="315" width="175" height="62" rx="8" fill="#152238" stroke="#3478C8" stroke-width="1.6" />
+    <text x="166" y="339" font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#F7F9FB">Second Pass</text>
+    <text x="166" y="360" font-family="DM Sans, Arial, sans-serif" font-size="12" fill="#9AB8DF">Results, charts, evidence</text>
+
+    <!-- Pass 3 -->
+    <circle cx="118" cy="475" r="18" fill="#152238" stroke="#4E9B83" stroke-width="2.5" />
+    <text x="118" y="480" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">03</text>
+    <rect x="150" y="445" width="175" height="62" rx="8" fill="#152238" stroke="#4E9B83" stroke-width="1.4" />
+    <text x="166" y="469" font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#F7F9FB">Third Pass</text>
+    <text x="166" y="490" font-family="DM Sans, Arial, sans-serif" font-size="12" fill="#9AB8DF">Methods, assumptions, limits</text>
+  </g>
+
+  <!-- Connector arcs from Three-Pass to Manuscript -->
+  <g fill="none" stroke="#3478C8" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.75">
+    <path d="M 325 215 C 365 215, 365 205, 395 205" />
+    <path d="M 325 345 C 365 345, 365 360, 395 360" />
+    <path d="M 325 475 C 365 475, 365 470, 395 470" />
+  </g>
+
+  <!-- Center: Crisp Editorial Manuscript Sheet (IMRAD) -->
+  <g id="manuscript-sheet">
+    <!-- Subtle back sheet -->
+    <rect x="412" y="142" width="405" height="438" rx="10" fill="#192B47" stroke="#3478C8" stroke-width="1" opacity="0.7" />
+    <!-- Primary paper card -->
+    <rect x="395" y="126" width="405" height="438" rx="10" fill="#F7F9FB" stroke="#DCE5F2" stroke-width="1.5" />
+
+    <!-- Paper title block -->
+    <rect x="424" y="152" width="84" height="18" rx="4" fill="#E3EDF9" />
+    <text x="466" y="165" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#235799">IMRAD</text>
+    <rect x="424" y="182" width="320" height="12" rx="3" fill="#101D32" />
+    <rect x="424" y="202" width="248" height="10" rx="3" fill="#465266" opacity="0.85" />
+
+    <!-- Abstract highlight box -->
+    <rect x="424" y="228" width="346" height="58" rx="6" fill="#FFFFFF" stroke="#3478C8" stroke-width="1.4" />
+    <rect x="424" y="228" width="5" height="58" rx="2" fill="#3478C8" />
+    <text x="440" y="247" font-family="DM Sans, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#3478C8">ABSTRACT</text>
+    <line x1="440" y1="260" x2="745" y2="260" stroke="#9AA8BD" stroke-width="3" stroke-linecap="round" />
+    <line x1="440" y1="272" x2="688" y2="272" stroke="#B7C3D4" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Two-column IMRAD body: Introduction / Methods vs Results / Discussion -->
+    <text x="424" y="314" font-family="DM Sans, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#152238">INTRODUCTION &amp; METHODS</text>
+    <line x1="424" y1="328" x2="582" y2="328" stroke="#8C9BB0" stroke-width="3" stroke-linecap="round" />
+    <line x1="424" y1="342" x2="568" y2="342" stroke="#A6B4C7" stroke-width="3" stroke-linecap="round" />
+    <line x1="424" y1="356" x2="580" y2="356" stroke="#A6B4C7" stroke-width="3" stroke-linecap="round" />
+    <line x1="424" y1="370" x2="538" y2="370" stroke="#A6B4C7" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Methods annotation pill -->
+    <rect x="424" y="392" width="158" height="62" rx="6" fill="#EDF4FC" stroke="#8FB4E3" stroke-width="1.2" />
+    <text x="436" y="411" font-family="DM Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#235799">SAMPLE &amp; CONTROLS</text>
+    <line x1="436" y1="425" x2="562" y2="425" stroke="#5A7AA3" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="436" y1="438" x2="532" y2="438" stroke="#7A97BC" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Right column inside manuscript: Quantitative figure & results -->
+    <text x="610" y="314" font-family="DM Sans, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#152238">RESULTS &amp; FIGURES</text>
+    <rect x="610" y="324" width="160" height="104" rx="6" fill="#FFFFFF" stroke="#CFD9E8" stroke-width="1.2" />
+    <!-- Mini scientific chart -->
+    <line x1="628" y1="406" x2="752" y2="406" stroke="#9AA8BD" stroke-width="1.5" />
+    <line x1="628" y1="342" x2="628" y2="406" stroke="#9AA8BD" stroke-width="1.5" />
+    <rect x="642" y="378" width="16" height="28" rx="2" fill="#9AB8DF" />
+    <rect x="670" y="362" width="16" height="44" rx="2" fill="#3478C8" />
+    <rect x="698" y="348" width="16" height="58" rx="2" fill="#4E9B83" />
+    <rect x="726" y="356" width="16" height="50" rx="2" fill="#3478C8" />
+    <polyline points="650,374 678,358 706,344 734,352" fill="none" stroke="#152238" stroke-width="1.8" />
+
+    <line x1="610" y1="444" x2="764" y2="444" stroke="#A6B4C7" stroke-width="3" stroke-linecap="round" />
+    <line x1="610" y1="458" x2="736" y2="458" stroke="#A6B4C7" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Discussion & Limitations bar -->
+    <rect x="424" y="478" width="346" height="60" rx="6" fill="#EEF7F4" stroke="#4E9B83" stroke-width="1.2" />
+    <text x="440" y="498" font-family="DM Sans, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#2A6E59">DISCUSSION &amp; LIMITATIONS</text>
+    <line x1="440" y1="512" x2="742" y2="512" stroke="#6FA192" stroke-width="2.6" stroke-linecap="round" />
+    <line x1="440" y1="524" x2="670" y2="524" stroke="#8CB5A9" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+
+  <!-- Right: Analytical Lens & Citation Verification Network -->
+  <g id="citation-network">
+    <text x="990" y="150" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.8" fill="#89A4C7">EVIDENCE &amp; CITATIONS</text>
+
+    <!-- Links from manuscript to citation network -->
+    <g fill="none" stroke="#4E9B83" stroke-width="1.8" opacity="0.75">
+      <path d="M 800 258 C 855 258, 865 225, 920 225" />
+      <path d="M 800 375 C 865 375, 865 335, 935 335" />
+      <path d="M 800 508 C 855 508, 865 460, 920 460" />
+    </g>
+
+    <!-- Verification card & citation graph -->
+    <rect x="865" y="180" width="250" height="340" rx="12" fill="#152238" stroke="#2D4A78" stroke-width="1.4" />
+
+    <!-- Analytical magnifier ring -->
+    <circle cx="990" cy="315" r="76" fill="#101D32" stroke="#3478C8" stroke-width="2" />
+    <circle cx="990" cy="315" r="52" fill="none" stroke="#4E9B83" stroke-width="1.4" stroke-dasharray="4 4" />
+
+    <!-- Citation edges inside network -->
+    <g stroke="#9AB8DF" stroke-width="1.6" opacity="0.8">
+      <line x1="920" y1="225" x2="990" y2="315" />
+      <line x1="1062" y1="238" x2="990" y2="315" />
+      <line x1="990" y1="315" x2="920" y2="460" />
+      <line x1="990" y1="315" x2="1062" y2="448" />
+      <line x1="935" y1="335" x2="1045" y2="335" />
+    </g>
+
+    <!-- Citation nodes -->
+    <circle cx="920" cy="225" r="10" fill="#152238" stroke="#4E9B83" stroke-width="2.5" />
+    <circle cx="1062" cy="238" r="9" fill="#152238" stroke="#3478C8" stroke-width="2.5" />
+    <circle cx="935" cy="335" r="8" fill="#3478C8" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="1045" cy="335" r="8" fill="#4E9B83" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="990" cy="315" r="16" fill="#3478C8" stroke="#FFFFFF" stroke-width="3" />
+    <polyline points="983,315 988,320 998,309" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="920" cy="460" r="10" fill="#152238" stroke="#4E9B83" stroke-width="2.5" />
+    <circle cx="1062" cy="448" r="9" fill="#152238" stroke="#9AB8DF" stroke-width="2.5" />
+
+    <!-- Bottom key takeaways pill -->
+    <rect x="890" y="482" width="200" height="22" rx="4" fill="#1C2E4A" />
+    <text x="990" y="497" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="600" fill="#9AB8DF">CLAIM  →  DATA  →  LIMITS</text>
+  </g>
+
+  <!-- Bottom caption -->
+  <text x="80" y="612" font-family="DM Sans, Arial, sans-serif" font-size="13" fill="#89A4C7">Reading scientific literature systematically by separating structure, empirical evidence, and methodological scope</text>
+</svg>
