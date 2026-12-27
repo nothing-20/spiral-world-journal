@@ -60,3 +60,32 @@ export function openAnalyticsPreferences(): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(new Event(ANALYTICS_PREFERENCES_EVENT));
 }
+
+export function getGaMeasurementCookieNames(measurementId: string): string[] {
+  const normalized = measurementId.trim();
+  const suffix = normalized.replace(/^G-/, "");
+  return suffix ? ["_ga", `_ga_${suffix}`] : ["_ga"];
+}
+
+export function getGaCookieDomains(hostname: string): Array<string | undefined> {
+  const cleanHost = hostname.trim().toLowerCase().replace(/^\.+|\.+$/g, "");
+  if (
+    !cleanHost ||
+    cleanHost === "localhost" ||
+    /^\d{1,3}(\.\d{1,3}){3}$/.test(cleanHost) ||
+    cleanHost.includes(":")
+  ) {
+    return [undefined];
+  }
+
+  const labels = cleanHost.split(".").filter(Boolean);
+  if (labels.length < 2) {
+    return [undefined];
+  }
+
+  const domains: Array<string | undefined> = [undefined];
+  for (let i = 0; i <= labels.length - 2; i += 1) {
+    domains.push(`.${labels.slice(i).join(".")}`);
+  }
+  return domains;
+}

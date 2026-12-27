@@ -13,6 +13,8 @@ import Script from "next/script";
 import {
   ANALYTICS_CONSENT_EVENT,
   ANALYTICS_PREFERENCES_EVENT,
+  getGaCookieDomains,
+  getGaMeasurementCookieNames,
   getGaMeasurementId,
   isTrackablePublicPath,
   readStoredConsent,
@@ -43,15 +45,20 @@ function getServerConsentSnapshot(): AnalyticsConsentState {
   return "loading";
 }
 
-function clearGaCookies(): void {
+function clearGaCookies(measurementId: string): void {
   if (typeof document === "undefined") return;
-  const cookies = document.cookie.split(";");
+  const targetNames = new Set(getGaMeasurementCookieNames(measurementId));
+  const domains = getGaCookieDomains(window.location.hostname);
+  const cookies = document.cookie ? document.cookie.split(";") : [];
+
   for (const rawCookie of cookies) {
     const eqIndex = rawCookie.indexOf("=");
     const name = (eqIndex >= 0 ? rawCookie.slice(0, eqIndex) : rawCookie).trim();
-    if (name === "_ga" || name.startsWith("_ga_")) {
-      document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
-      document.cookie = `${name}=; Max-Age=0; path=/; domain=.${window.location.hostname}; SameSite=Lax`;
+    if (!targetNames.has(name)) continue;
+
+    for (const domain of domains) {
+      const domainPart = domain ? `; domain=${domain}` : "";
+      document.cookie = `${name}=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; path=/${domainPart}; SameSite=Lax`;
     }
   }
 }
@@ -145,12 +152,14 @@ export function GoogleAnalytics() {
     return null;
   }
 
+  const activeMeasurementId = measurementId;
   const showBanner =
     consent === "unset" || (consent !== "loading" && forceBannerOpen);
 
   function handleAccept() {
-    (window as unknown as Record<string, unknown>)[`ga-disable-${measurementId}`] =
-      false;
+    (window as unknown as Record<string, unknown>)[
+      `ga-disable-${activeMeasurementId}`
+    ] = false;
     writeStoredConsent("granted");
     setForceBannerOpen(false);
     if (typeof window.gtag === "function") {
@@ -164,8 +173,9 @@ export function GoogleAnalytics() {
   }
 
   function handleDecline() {
-    (window as unknown as Record<string, unknown>)[`ga-disable-${measurementId}`] =
-      true;
+    (window as unknown as Record<string, unknown>)[
+      `ga-disable-${activeMeasurementId}`
+    ] = true;
     writeStoredConsent("denied");
     setForceBannerOpen(false);
     if (typeof window.gtag === "function") {
@@ -176,7 +186,7 @@ export function GoogleAnalytics() {
         ad_personalization: "denied",
       });
     }
-    clearGaCookies();
+    clearGaCookies(activeMeasurementId);
   }
 
   const shouldLoadGaScripts =
