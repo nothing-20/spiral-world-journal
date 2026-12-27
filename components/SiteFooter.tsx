@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AnalyticsPreferencesButton } from "@/components/analytics/AnalyticsPreferencesButton";
 import { BrandMark } from "@/components/BrandMark";
 import { CATEGORIES } from "@/lib/categories";
 
@@ -45,7 +46,10 @@ export function SiteFooter() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Spiral World Journal. All rights reserved.</span>
-        <span>Made for curious minds.</span>
+        <span className="footer-bottom-right">
+          <AnalyticsPreferencesButton />
+          <span>Made for curious minds.</span>
+        </span>
       </div>
     </footer>
   );

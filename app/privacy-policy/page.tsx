@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AnalyticsPreferencesButton } from "@/components/analytics/AnalyticsPreferencesButton";
 import { PolicyPage } from "@/components/PolicyPage";
 import { buildStaticPageMetadata } from "@/lib/seo/metadata";
 
@@ -32,8 +33,13 @@ export default function PrivacyPolicyPage() {
           accounts are not currently active for readers.
         </li>
         <li>
-          <strong>No active analytics:</strong> Google Analytics and third-party
-          behavioural tracking scripts are not currently active on this site.
+          <strong>Optional, consent-gated analytics (Google Analytics 4):</strong>{" "}
+          Google Analytics 4 only loads on public reading pages if you
+          explicitly click <em>Accept analytics</em> in the site consent prompt.
+          If you decline or do not respond, analytics scripts and analytics
+          cookies remain inactive. Advertising, remarketing, and cross-site
+          personalization signals remain disabled, and analytics never runs on
+          administrative or API routes.
         </li>
         <li>
           <strong>No active newsletter or form collection:</strong> Newsletter
@@ -41,9 +47,16 @@ export default function PrivacyPolicyPage() {
           so no form-submitted personal data is collected through the website.
         </li>
         <li>
-          <strong>No advertising or tracking cookies:</strong> Spiral World
-          Journal does not currently set advertising, profiling, or tracking
-          cookies in reader browsers.
+          <strong>Consent choices and withdrawal:</strong> When you accept
+          analytics, your preference is stored in browser local storage (
+          <code>swj_analytics_consent</code>) and Google Analytics may set
+          measurement cookies (such as <code>_ga</code>). You can decline or
+          withdraw consent at any time using{" "}
+          <AnalyticsPreferencesButton
+            className="text-link inline-pref-btn"
+            label="Analytics preferences"
+          />
+          .
         </li>
       </ul>
 
@@ -61,15 +74,14 @@ export default function PrivacyPolicyPage() {
 
       <h2>Future planned functionality</h2>
       <p>
-        As Spiral World Journal develops, we plan to introduce an editorial
-        content backend, consent-based newsletter subscriptions, privacy-minded
-        site analytics and an editorial contact workflow. Those services are not
-        currently collecting reader data.
+        As Spiral World Journal develops, we plan to introduce consent-based
+        newsletter subscriptions and an editorial contact workflow. Those
+        services are not currently collecting reader data.
       </p>
 
       <h2>Policy updates</h2>
       <p>
-        Before any newsletter service, analytics tool, authentication feature, or
+        Before any newsletter service, public authentication feature, or new
         third-party integration is activated, this Privacy Policy will be
         updated to clearly explain what information is processed, why it is
         used, how long it is retained and what choices readers have.
