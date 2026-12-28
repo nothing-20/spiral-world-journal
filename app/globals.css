@@ -93,17 +93,21 @@ a {
 }
 
 .brand-mark {
-  width: 39px;
-  height: 39px;
-  border: 1.5px solid var(--blue);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--blue);
-  font-family: var(--serif);
-  font-size: 25px;
-  font-style: italic;
-  line-height: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-copy {
@@ -745,6 +749,13 @@ a {
   grid-template-columns: 1.6fr 0.7fr 1fr;
   gap: 50px;
   padding-bottom: 45px;
+}
+
+.footer-brand .brand-mark {
+  background: #fff;
+  padding: 3px;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 .footer-brand .brand-copy strong {
@@ -1548,8 +1559,8 @@ a {
   }
 
   .brand-mark {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
   }
 
   .brand-copy strong {

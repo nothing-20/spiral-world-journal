@@ -1,5 +1,6 @@
 import {
   SITE_DESCRIPTION,
+  SITE_LOGO_PATH,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo/constants";
@@ -18,6 +19,7 @@ export function buildWebsiteJsonLd() {
         name: SITE_NAME,
         url: SITE_URL,
         description: SITE_DESCRIPTION,
+        logo: `${SITE_URL}${SITE_LOGO_PATH}`,
       },
       {
         "@type": "WebSite",
@@ -55,6 +57,10 @@ export function buildArticleJsonLd(article: PublicArticle) {
       "@type": "Organization",
       name: SITE_NAME,
       url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}${SITE_LOGO_PATH}`,
+      },
     },
     ...(authorName
       ? {
